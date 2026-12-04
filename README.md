@@ -115,6 +115,10 @@ cd admin-starter
 ..\turbine.exe serve
 ```
 
+## License
+
+MIT — see [LICENSE](LICENSE).
+
 ## Release
 
 Push a version tag; the release workflow builds every target, generates checksums, and publishes the GitHub release:
