@@ -1,13 +1,13 @@
 # Turbine Framework
 
-Go-native backend framework: Go engine (HTTP, DB, queue, scheduler, Lua runtime) + Lua business scripts. Single Go module (`github.com/memran/turbine`, Go 1.25). No linter or Makefile; `.github/workflows/ci.yml` runs the commands below, and local verification is the same sequence plus the separate `_deps/go-consolekit` test.
+Go-native backend framework: Go engine (HTTP, DB, queue, scheduler, Lua runtime) + Lua business scripts. Single Go module (`github.com/memran/turbine`, Go 1.25). No linter or Makefile; `.github/workflows/ci.yml` runs the commands below, including the external `go-consolekit` HTTP tests.
 
 ## Layout
 
 - `cmd/turbine/main.go` — CLI entry (`serve`, `migrate*`, `seed`, `make:*`, `route:list`, `queue:*`, `init`); more commands registered in `turbine/cli/`.
 - `turbine/` — framework packages. `app.go` wires everything (`Init`/`Start`); `http/` = chi router + middleware; `lua/` = engine, state pool, globals, hot-reload watcher; `migration/` = Lua-DSL schema migrations; plus `database/ queue/ scheduler/ auth/ cache/ template/ ai/ events/ logging/ metrics/ cli/ pkgbridge/`.
 - `myapp/`, `admin-starter/` — example Lua apps, **not** part of the Go build; each has its own `turbine.yml`, scripts, views, sqlite db. `admin-starter/AGENTS.md` has app-specific conventions (RBAC, CSRF, Tailwind `npm run build`).
-- `_deps/go-consolekit/` — local `replace` target for `github.com/memran/go-consolekit` (the CLI framework). Separate module with its own `AGENTS.md`; not matched by `./...`.
+- `_deps/go-consolekit/` — optional local development checkout of the CLI framework. The module is consumed normally as `github.com/memran/go-consolekit` (currently v0.3.0); `_deps/` is ignored by git and not required to build.
 - `docs/` — start at `docs/index.md`; `developer-guide/` (Go) vs `user-guide/` (Lua). `docs/superpowers/` = dated plans/specs, not current truth.
 - Root `turbine.exe`, `turbine.db`, `cookies.txt` and `myapp/*.log`, `*.db*` are build/runtime artifacts, not source.
 
@@ -19,7 +19,7 @@ go vet ./...
 go test ./...                            # main module tests (turbine/)
 go test -run TestName ./turbine/lua/     # single test
 go build -o turbine.exe ./cmd/turbine    # rebuild root CLI binary
-cd _deps/go-consolekit && go test ./console/ -run TestHttp   # HTTP client tests
+go test github.com/memran/go-consolekit/console/ -run TestHttp   # dependency HTTP tests
 ```
 
 Order: build → vet → test. No external services required — Redis cache tests skip automatically when Redis is absent. On Windows `go test` can exit 1 at cleanup (`turbine.test.exe ... being used by another process`) while every package line still says `ok`; judge by package lines.

@@ -94,7 +94,6 @@ Start at [docs/index.md](docs/index.md). The published site is <https://memran.g
 | `docs/` | Developer and Lua user guides |
 | `admin-starter/` | Example admin application (Lua) |
 | `myapp/` | Example benchmark/demo application (Lua) |
-| `_deps/go-consolekit/` | Local CLI dependency (separate module) |
 | `site/` | GitHub Pages landing page and installers |
 | `.github/workflows/` | CI, release, and Pages deployment |
 
@@ -104,7 +103,7 @@ Start at [docs/index.md](docs/index.md). The published site is <https://memran.g
 go build ./...
 go vet ./...
 go test ./...
-cd _deps/go-consolekit && go test ./console/ -run TestHttp
+go test github.com/memran/go-consolekit/console/ -run TestHttp
 ```
 
 Run apps from their own directory because config, scripts, views, and migrations are CWD-relative:

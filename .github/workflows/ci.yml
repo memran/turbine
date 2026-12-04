@@ -26,7 +26,6 @@ jobs:
         run: go test ./...
 
       - name: Test go-consolekit HTTP client
-        working-directory: _deps/go-consolekit
         # The full console suite contains terminal-renderer tests; the HTTP
         # client is the part Turbine depends on and is headless-safe.
-        run: go test ./console/ -run 'TestHttp'
+        run: go test github.com/memran/go-consolekit/console/ -run 'TestHttp'

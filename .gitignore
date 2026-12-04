@@ -1,3 +1,6 @@
+# Local dependency checkout (consumed as a normal module version)
+/_deps/
+
 # Build output
 /turbine.exe
 /dist/
