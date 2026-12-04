@@ -51,6 +51,19 @@ func getRoutes() []http.Route {
 }
 
 func main() {
+	// Keep version checks fast and side-effect free: the full app setup below
+	// wires the database, Lua runtime, and command registry.
+	if len(os.Args) == 2 {
+		switch os.Args[1] {
+		case "version":
+			fmt.Printf("Turbine Framework\n\nVersion: %s\n", versionString())
+			return
+		case "--version", "-v":
+			fmt.Println(versionString())
+			return
+		}
+	}
+
 	cfg, err := turbine.LoadConfig("turbine.yml")
 	if err != nil {
 		cfg = turbine.DefaultConfig()
