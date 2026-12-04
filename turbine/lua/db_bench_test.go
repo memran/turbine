@@ -15,8 +15,10 @@ import (
 func initBenchDB10() *database.Engine {
 	logger := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelError}))
 	eng := database.New(database.Config{
-		Driver: "sqlite",
-		DSN:    ":memory:",
+		Driver:  "sqlite",
+		DSN:     ":memory:",
+		MaxOpen: 1,
+		MaxIdle: 1,
 	}, logger)
 	eng.Connect()
 	eng.Exec(`DROP TABLE IF EXISTS users`)

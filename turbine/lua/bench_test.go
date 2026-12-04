@@ -14,8 +14,10 @@ import (
 func initBenchDB() *database.Engine {
 	logger := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelError}))
 	eng := database.New(database.Config{
-		Driver: "sqlite",
-		DSN:    ":memory:?_pragma=journal_mode(WAL)",
+		Driver:  "sqlite",
+		DSN:     ":memory:?_pragma=journal_mode(WAL)",
+		MaxOpen: 1,
+		MaxIdle: 1,
 	}, logger)
 	eng.Connect()
 	eng.Exec(`CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, email TEXT)`)
