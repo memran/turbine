@@ -1,5 +1,4 @@
 # Build output
-/turbine
 /turbine.exe
 /dist/
 *.test
