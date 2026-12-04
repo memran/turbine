@@ -29,5 +29,10 @@ jobs:
         with:
           path: site
 
+      # The artifact service can take a moment to make the upload visible to
+      # the Pages deployment API.
+      - name: Wait for artifact indexing
+        run: sleep 10
+
       - id: deployment
         uses: actions/deploy-pages@v5
