@@ -160,20 +160,69 @@
     .download small { display: block; color: var(--muted); font-size: 12px; }
     .download strong { font-size: 14px; }
     .download .arrow { color: var(--accent); font-size: 18px; }
+    .bench-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .bench-stat {
+      border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+      background: linear-gradient(180deg, rgba(17, 37, 51, 0.72), rgba(11, 23, 33, 0.72));
+    }
+    .bench-stat .value { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    .bench-stat .value em { font-style: normal; color: var(--accent); }
+    .bench-stat .label { margin-top: 9px; color: var(--text); font-weight: 650; font-size: 13px; }
+    .bench-stat p { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+    .bench-table-wrap {
+      margin-top: 18px; border: 1px solid var(--line); border-radius: var(--radius);
+      overflow-x: auto; background: rgba(11, 23, 33, 0.55);
+    }
+    .bench-table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 13.5px; }
+    .bench-table th, .bench-table td {
+      padding: 12px 16px; border-bottom: 1px solid rgba(29, 53, 68, 0.65);
+      text-align: left; white-space: nowrap;
+    }
+    .bench-table th {
+      color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      font-weight: 700; background: rgba(17, 37, 51, 0.5);
+    }
+    .bench-table td:first-child { font-family: var(--mono); color: var(--accent); font-size: 12.5px; }
+    .bench-table tr:last-child td { border-bottom: 0; }
+    .bench-table tbody tr:hover { background: rgba(66, 214, 197, 0.04); }
+    .bench-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .bench-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+    .bench-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .bench-details {
+      margin-top: 18px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(14, 29, 41, 0.55);
+    }
+    .bench-details summary { cursor: pointer; padding: 15px 18px; font-weight: 650; font-size: 14px; }
+    .bench-details summary:hover { color: var(--accent); }
+    .bench-details summary::marker { color: var(--accent); }
+    .bench-details-body { padding: 0 18px 18px; color: var(--muted); font-size: 13.5px; }
+    .bench-details-body p { margin: 0 0 14px; max-width: 900px; }
+    .bench-details-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .bench-details-body code { color: #c4f5ee; }
+    .bench-details-body pre {
+      margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px;
+      background: #050b10; overflow-x: auto; color: #cfe5eb; font-size: 12.5px; line-height: 1.8;
+    }
+    .bench-subgrid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; margin-bottom: 16px; }
+    .bench-subgrid h4 { margin: 0 0 8px; color: var(--text); font-size: 13px; }
+    .bench-subgrid ul { margin: 0; padding-left: 18px; }
+    .bench-subgrid li { margin: 4px 0; }
     footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 13px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
     .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
     .footer-links a:hover { color: var(--text); }
     @media (max-width: 900px) {
+      .nav-links { gap: 14px; font-size: 13px; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .split { grid-template-columns: 1fr; }
+      .split, .bench-subgrid { grid-template-columns: 1fr; }
       .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .wrap { width: min(100% - 28px, 1120px); }
       .hero { padding-top: 62px; }
       .nav-links { display: none; }
-      .grid, .downloads { grid-template-columns: 1fr; }
+      .grid, .downloads, .bench-grid { grid-template-columns: 1fr; }
       .command-row { align-items: stretch; flex-direction: column; }
       .copy { align-self: flex-start; }
       section { padding: 52px 0; }
@@ -190,6 +239,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
         <a href="#quickstart">Quick start</a>
+        <a href="#benchmarks">Benchmarks</a>
         <a href="#download">Download</a>
         <a href="https://github.com/memran/turbine/tree/main/docs">Docs</a>
         <a class="ghost" href="https://github.com/memran/turbine">GitHub</a>
@@ -305,6 +355,122 @@
       </div>
     </section>
 
+    <section id="benchmarks">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Benchmarks</div>
+          <h2>Go speed, measured.</h2>
+          <p>End-to-end HTTP results from the bundled benchmark app: Lua routing, template rendering, and SQLite reads through the full stack.</p>
+        </div>
+
+        <div class="bench-grid">
+          <div class="bench-stat">
+            <div class="value">66,436</div>
+            <div class="label">req/s · inline Lua JSON</div>
+            <p>p99 2.6 ms at 50 concurrent connections</p>
+          </div>
+          <div class="bench-stat">
+            <div class="value">42,242</div>
+            <div class="label">req/s · Pongo2 view</div>
+            <p>p99 4.7 ms while rendering a 4.5 KB page</p>
+          </div>
+          <div class="bench-stat">
+            <div class="value">21,371</div>
+            <div class="label">req/s · 10-row DB read</div>
+            <p>SQLite → Lua → JSON, p99 7.4 ms</p>
+          </div>
+          <div class="bench-stat">
+            <div class="value">4,406</div>
+            <div class="label">req/s · 50-row JSON</div>
+            <p>19 KB payload, p99 41.6 ms</p>
+          </div>
+        </div>
+
+        <div class="bench-table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Endpoint</th>
+                <th>Workload</th>
+                <th class="num">req/s</th>
+                <th class="num">avg ms</th>
+                <th class="num">p95 ms</th>
+                <th class="num">p99 ms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>/bench</td><td>inline Lua JSON · 30 B</td><td class="num">66,436</td><td class="num">0.8</td><td class="num">1.5</td><td class="num">2.6</td></tr>
+              <tr><td>/hello/world</td><td>route param + JSON · 16 B</td><td class="num">66,414</td><td class="num">0.8</td><td class="num">1.5</td><td class="num">2.6</td></tr>
+              <tr><td>/bench/lua-controller</td><td>cached controller · 30 B</td><td class="num">65,874</td><td class="num">0.8</td><td class="num">1.6</td><td class="num">2.6</td></tr>
+              <tr><td>/home</td><td>controller + config · 66 B</td><td class="num">65,696</td><td class="num">0.8</td><td class="num">1.6</td><td class="num">2.6</td></tr>
+              <tr><td>/</td><td>Pongo2 view · 4.5 KB</td><td class="num">42,242</td><td class="num">1.2</td><td class="num">2.9</td><td class="num">4.7</td></tr>
+              <tr><td>/bench/db/find</td><td>1-row read + JSON · 251 B</td><td class="num">30,721</td><td class="num">1.6</td><td class="num">3.6</td><td class="num">5.3</td></tr>
+              <tr><td>/bench/db/raw</td><td>raw SQL, 10 rows · count</td><td class="num">29,786</td><td class="num">1.7</td><td class="num">3.9</td><td class="num">5.6</td></tr>
+              <tr><td>/bench/db/lua</td><td>all(), text response</td><td class="num">24,288</td><td class="num">2.1</td><td class="num">4.6</td><td class="num">6.4</td></tr>
+              <tr><td>/bench/db/select</td><td>10-row read + JSON · 1.5 KB</td><td class="num">21,371</td><td class="num">2.3</td><td class="num">5.1</td><td class="num">7.4</td></tr>
+              <tr><td>/bench/db/products</td><td>50-row read + JSON · 19 KB</td><td class="num">4,406</td><td class="num">11.3</td><td class="num">26.8</td><td class="num">41.6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bench-meta">
+          <span><i class="dot"></i> 50 concurrent connections · 10s per endpoint</span>
+          <span><i class="dot"></i> keep-alive · loopback HTTP</span>
+          <span><i class="dot"></i> 0 errors · all 200 OK</span>
+          <span><i class="dot"></i> measured December 2026</span>
+        </div>
+
+        <details class="bench-details">
+          <summary>How these numbers were measured</summary>
+          <div class="bench-details-body">
+            <div class="bench-subgrid">
+              <div>
+                <h4>Environment</h4>
+                <ul>
+                  <li>Intel Core i5-12500, 12 threads, 15.8 GB RAM</li>
+                  <li>Windows 11, Go 1.27.4, Turbine commit <code>7c3c848</code></li>
+                  <li><code>myapp</code> in production mode, SQLite WAL, metrics enabled</li>
+                  <li>Read-only dataset: 10 users and 50 products; no TLS</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Method</h4>
+                <ul>
+                  <li><a href="https://github.com/rakyll/hey">hey</a> load generator with a 1,000-request warmup per endpoint</li>
+                  <li>50 concurrent connections, 10 seconds per endpoint</li>
+                  <li>Latency percentiles measured client-side, over loopback</li>
+                  <li>Server and load generator shared the same 12-thread CPU</li>
+                </ul>
+              </div>
+            </div>
+            <p>
+              Engine microbenchmarks (median of 3 runs): route context setup 190 ns, cached Lua call 306 ns,
+              Go → Lua map 3.8 µs, Lua → Go map 0.49 µs, and a 10-row DB <code>all()</code> → JSON pipeline 66.5 µs.
+              Executing a script per request with <code>DoString</code> costs 68 µs, which is why compiled script caching matters.
+            </p>
+            <p>
+              At one connection, p50 latency was 0.1 ms for <code>/bench</code>, 0.2 ms for the view,
+              0.3 ms for the 10-row DB read, and 0.8 ms for the 50-row payload.
+            </p>
+            <p>
+              These are local, read-only numbers on one machine, not a universal claim. A separate load generator,
+              TLS, and PostgreSQL or MySQL will produce different results. The routes used here live in
+              <a href="https://github.com/memran/turbine/tree/main/myapp">myapp</a>.
+            </p>
+            <pre>go test ./turbine/lua -run '^$' -bench . -benchmem -count=3
+
+cd myapp
+turbine migrate
+turbine seed UserSeeder
+turbine seed ProductSeeder
+turbine serve
+
+# in another terminal
+hey -z 10s -c 50 http://localhost:8080/bench</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <section id="download">
       <div class="wrap">
         <div class="section-head">
@@ -343,6 +509,7 @@
       <div class="footer-links">
         <a href="https://github.com/memran/turbine">GitHub</a>
         <a href="https://github.com/memran/turbine/tree/main/docs">Documentation</a>
+        <a href="#benchmarks">Benchmarks</a>
         <a href="https://github.com/memran/turbine/releases">Releases</a>
         <a href="https://github.com/memran/turbine/issues">Issues</a>
       </div>
