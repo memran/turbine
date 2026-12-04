@@ -1,0 +1,7 @@
+*.exe
+*.exe~
+*.log
+storage/
+.vscode/
+.idea/
+/example

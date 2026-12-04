@@ -1,0 +1,30 @@
+app:
+  name: myapp
+  env: production
+  port: 8080
+  debug: false
+
+metrics:
+  enabled: true
+  path: /_metrics
+  allow_unauthenticated: true
+
+database:
+  driver: sqlite
+  dsn: myapp.db?_pragma=journal_mode(WAL)&_pragma=cache_size(-64000)&_pragma=synchronous(NORMAL)&_pragma=busy_timeout(5000)
+  pool_size: 0
+  migrations_dir: database/migrations
+
+lua:
+  path: scripts
+  pool_size: 0
+
+queue:
+  driver: nats
+  nats_url: nats://localhost:4222
+  nats_stream: jobs
+  concurrency: 5
+  retry: 3
+
+session:
+  driver: cookie

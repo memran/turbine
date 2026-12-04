@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Error — {{ name }}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#1a1a2e;color:#e0e0e0;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.card{background:#16213e;border:1px solid #0f3460;border-radius:8px;padding:2rem;max-width:640px;width:100%}
+h1{color:#e94560;font-size:1.5rem;margin-bottom:.5rem}
+.error-message{color:#ff6b81;font-size:1.1rem;margin-bottom:1.5rem;word-break:break-all}
+.file{color:#a0a0b0;font-size:.9rem}
+.file code{color:#e0e0e0;background:#0f3460;padding:2px 6px;border-radius:3px}
+.source{background:#1a1a2e;border-radius:4px;padding:1rem;margin:1rem 0;font-family:monospace;font-size:.85rem;overflow-x:auto}
+.source .error-line{color:#e94560;background:rgba(233,69,96,0.1);padding:2px 0}
+.source .normal-line{padding:2px 0;color:#a0a0b0}
+.stack-title{color:#7c83ff;font-weight:600;margin-top:1.5rem;margin-bottom:.5rem}
+.stack-frame{font-family:monospace;font-size:.8rem;color:#a0a0b0;padding:2px 0;display:flex;gap:1rem}
+.stack-file{color:#7c83ff;min-width:200px}
+.stack-func{color:#e0e0e0}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Lua Runtime Error</h1>
+<div class="error-message">{{ message }}</div>
+<div class="file"><code>{{ file }}:{{ line }}</code></div>
+{{ context }}
+{{ stack }}
+</div>
+</body>
+</html>

@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white shadow-sm hover:bg-primary-700 focus:ring-primary-500;
+  }
+
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 focus:ring-primary-500;
+  }
+
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:ring-primary-500;
+  }
+
+  .input {
+    @apply form-input border-slate-300 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary-500 focus:ring-primary-500/20;
+  }
+
+  .input-select {
+    @apply form-select border-slate-300 text-slate-900 shadow-sm focus:border-primary-500 focus:ring-primary-500/20;
+  }
+
+  .input-textarea {
+    @apply form-textarea border-slate-300 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary-500 focus:ring-primary-500/20;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+
+  .hint {
+    @apply mt-1.5 text-xs text-slate-500;
+  }
+
+  .card {
+    @apply overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card;
+  }
+
+  .card-header {
+    @apply border-b border-slate-200/80 px-6 py-4;
+  }
+
+  .card-body {
+    @apply p-6;
+  }
+
+  .page-title {
+    @apply text-lg font-semibold tracking-tight text-slate-900;
+  }
+
+  .page-description {
+    @apply mt-0.5 text-sm text-slate-500;
+  }
+
+  .alert {
+    @apply mb-6 flex items-start gap-3 rounded-lg border px-4 py-3 text-sm;
+  }
+
+  .alert-success {
+    @apply alert border-emerald-200 bg-emerald-50 text-emerald-800;
+  }
+
+  .alert-error {
+    @apply alert border-red-200 bg-red-50 text-red-800;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-50 text-primary-700 ring-primary-600/20;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-50 text-emerald-700 ring-emerald-600/20;
+  }
+
+  .badge-neutral {
+    @apply badge bg-slate-50 text-slate-600 ring-slate-500/15;
+  }
+
+  .badge-purple {
+    @apply badge bg-violet-50 text-violet-700 ring-violet-600/20;
+  }
+
+  .badge-blue {
+    @apply badge bg-sky-50 text-sky-700 ring-sky-600/20;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white;
+  }
+
+  .nav-link-active {
+    @apply nav-link bg-slate-800/80 text-white ring-1 ring-inset ring-slate-700;
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+
+  .data-table {
+    @apply w-full min-w-full text-left text-sm;
+  }
+
+  .data-table thead {
+    @apply border-b border-slate-200 bg-slate-50/80;
+  }
+
+  .data-table th {
+    @apply px-6 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+
+  .data-table td {
+    @apply px-6 py-4 text-slate-600;
+  }
+
+  .data-table tbody tr {
+    @apply border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/70;
+  }
+
+  .stat-card {
+    @apply card p-6 transition-shadow hover:shadow-card-hover;
+  }
+
+  .empty-state {
+    @apply flex flex-col items-center justify-center px-6 py-16 text-center;
+  }
+
+  .pagination {
+    @apply flex items-center gap-1;
+  }
+
+  .pagination-link {
+    @apply inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50;
+  }
+
+  .auth-input {
+    @apply form-input border-slate-300 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary-500 focus:ring-primary-500/20;
+  }
+
+  .prose-content {
+    @apply prose prose-sm max-w-none prose-slate prose-headings:font-semibold prose-a:text-primary-600 prose-a:no-underline hover:prose-a:text-primary-700;
+  }
+}

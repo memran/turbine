@@ -1,0 +1,100 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block header %}Dashboard{% endblock %}
+{% block subheader %}<p class="page-description">Overview of your application</p>{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="stat-card">
+        <div class="flex items-start justify-between">
+            <div>
+                <p class="text-sm font-medium text-slate-500">Total Users</p>
+                <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ stats.total_users }}</p>
+            </div>
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+            </div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="flex items-start justify-between">
+            <div>
+                <p class="text-sm font-medium text-slate-500">Total Roles</p>
+                <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ stats.total_roles }}</p>
+            </div>
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="flex items-start justify-between">
+            <div>
+                <p class="text-sm font-medium text-slate-500">New Today</p>
+                <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ stats.new_today }}</p>
+            </div>
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            </div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="flex items-start justify-between">
+            <div>
+                <p class="text-sm font-medium text-slate-500">Admins</p>
+                <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ stats.total_admins }}</p>
+            </div>
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 00.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-8">
+    <div class="card-header flex items-center justify-between">
+        <div>
+            <h2 class="text-base font-semibold text-slate-900">Recent Users</h2>
+            <p class="mt-0.5 text-sm text-slate-500">Latest registrations on the platform</p>
+        </div>
+        <a href="/admin/users" class="text-sm font-medium text-primary-600 hover:text-primary-700">View all &rarr;</a>
+    </div>
+    {% if users and users|length > 0 %}
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Roles</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <div class="flex flex-wrap gap-1.5">
+                            {% for role in user.roles %}
+                            <span class="badge-primary">{{ role }}</span>
+                            {% endfor %}
+                        </div>
+                    </td>
+                    <td class="text-slate-500">{{ user.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <svg class="mb-3 h-10 w-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+        <p class="text-sm font-medium text-slate-900">No users yet</p>
+        <p class="mt-1 text-sm text-slate-500">Users will appear here once they register.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

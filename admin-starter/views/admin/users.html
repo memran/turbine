@@ -1,0 +1,155 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Users{% endblock %}
+{% block header %}Users{% endblock %}
+{% block subheader %}<p class="page-description">Search, filter, and manage registered accounts</p>{% endblock %}
+
+{% block content %}
+{% if created %}
+<div class="alert-success mb-6" role="alert">User created successfully.</div>
+{% endif %}
+{% if deleted %}
+<div class="alert-success mb-6" role="alert">User deleted successfully.</div>
+{% endif %}
+
+<div class="card mb-6">
+    <div class="card-body">
+        <form method="GET" action="/admin/users" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-4">
+                <label for="q" class="label">Search</label>
+                <input type="search" name="q" id="q" value="{{ filters.q }}" placeholder="Name or email…" class="input">
+            </div>
+            <div class="lg:col-span-2">
+                <label for="role" class="label">Role</label>
+                <select name="role" id="role" class="input-select w-full">
+                    <option value="">All roles</option>
+                    {% for role in all_roles %}
+                    <option value="{{ role.slug }}" {% if filters.role == role.slug %}selected{% endif %}>{{ role.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="lg:col-span-2">
+                <label for="status" class="label">Status</label>
+                <select name="status" id="status" class="input-select w-full">
+                    <option value="">All</option>
+                    <option value="active" {% if filters.status == 'active' %}selected{% endif %}>Active</option>
+                    <option value="inactive" {% if filters.status == 'inactive' %}selected{% endif %}>Inactive</option>
+                </select>
+            </div>
+            <div class="lg:col-span-2">
+                <label for="sort" class="label">Sort by</label>
+                <select name="sort" id="sort" class="input-select w-full">
+                    <option value="id" {% if filters.sort == 'id' %}selected{% endif %}>Newest</option>
+                    <option value="name" {% if filters.sort == 'name' %}selected{% endif %}>Name</option>
+                    <option value="email" {% if filters.sort == 'email' %}selected{% endif %}>Email</option>
+                    <option value="created_at" {% if filters.sort == 'created_at' %}selected{% endif %}>Created</option>
+                </select>
+            </div>
+            <div class="flex flex-wrap gap-2 lg:col-span-2">
+                <button type="submit" class="btn-primary">Apply</button>
+                <a href="/admin/users" class="btn-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h2 class="text-base font-semibold text-slate-900">All users</h2>
+            <p class="mt-0.5 text-sm text-slate-500">
+                {% if pagination.total %}{{ pagination.total }} user{% if pagination.total != 1 %}s{% endif %}{% else %}No users{% endif %}
+            </p>
+        </div>
+        {% if can_create %}
+        <a href="/admin/users/create" class="btn-primary shrink-0">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Add user
+        </a>
+        {% endif %}
+    </div>
+
+    {% if users and users|length > 0 %}
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Roles</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in users %}
+                <tr>
+                    <td>
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+                                {{ row.name|first|upper }}
+                            </div>
+                            <div>
+                                <p class="font-medium text-slate-900">{{ row.name }}</p>
+                                <p class="text-xs text-slate-500">#{{ row.id }}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ row.email }}</td>
+                    <td>
+                        <div class="flex flex-wrap gap-1.5">
+                            {% for role in row.roles %}
+                            <span class="badge-primary">{{ role }}</span>
+                            {% endfor %}
+                            {% if not row.roles or row.roles|length == 0 %}
+                            <span class="badge-neutral">none</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td>
+                        {% if row.active %}
+                        <span class="badge-success">Active</span>
+                        {% else %}
+                        <span class="badge-neutral">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-slate-500">{{ row.created_at }}</td>
+                    <td class="text-right">
+                        {% if can_update %}
+                        <a href="/admin/users/{{ row.id }}/edit" class="text-sm font-medium text-primary-600 hover:text-primary-700">Edit</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <svg class="mb-3 h-10 w-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+        <p class="text-sm font-medium text-slate-900">No users match your filters</p>
+        <p class="mt-1 text-sm text-slate-500">Try adjusting search or filters, or add a new user.</p>
+        {% if can_create %}
+        <a href="/admin/users/create" class="btn-primary mt-4">Add user</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if pagination and pagination.lastPage > 1 %}
+    <div class="flex flex-col gap-3 border-t border-slate-200/80 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-slate-500">
+            Page <span class="font-medium text-slate-700">{{ pagination.page }}</span> of <span class="font-medium text-slate-700">{{ pagination.lastPage }}</span>
+        </p>
+        <nav class="pagination" aria-label="Pagination">
+            {% if pagination.page > 1 %}
+            <a href="?page={{ pagination.page - 1 }}{% if query_string %}&amp;{{ query_string }}{% endif %}" class="pagination-link">&larr; Previous</a>
+            {% endif %}
+            {% if pagination.page < pagination.lastPage %}
+            <a href="?page={{ pagination.page + 1 }}{% if query_string %}&amp;{{ query_string }}{% endif %}" class="pagination-link">Next &rarr;</a>
+            {% endif %}
+        </nav>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

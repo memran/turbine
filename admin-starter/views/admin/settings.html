@@ -1,0 +1,39 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Settings{% endblock %}
+{% block header %}Settings{% endblock %}
+{% block subheader %}<p class="page-description">Application name and branding</p>{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl">
+    {% if saved %}
+    <div class="alert-success" role="alert">
+        <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Settings saved successfully.</span>
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-base font-semibold text-slate-900">General</h2>
+            <p class="mt-0.5 text-sm text-slate-500">These values appear in the admin panel and auth pages</p>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="/admin/settings" class="space-y-5">
+                {{ csrf_token|safe }}
+                <div>
+                    <label for="app_name" class="label">App name</label>
+                    <input type="text" name="app_name" id="app_name" value="{{ settings.app_name }}" required class="input">
+                </div>
+                <div>
+                    <label for="app_description" class="label">App description</label>
+                    <textarea name="app_description" id="app_description" rows="4" class="input-textarea w-full">{{ settings.app_description }}</textarea>
+                </div>
+                <div class="border-t border-slate-200/80 pt-5">
+                    <button type="submit" class="btn-primary">Save settings</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

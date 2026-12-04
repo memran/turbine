@@ -1,0 +1,25 @@
+{% extends "layouts/app.html" %}
+{% block content %}
+<div class="card">
+    <h2>Register</h2>
+    {% if error %}
+    <p style="color: #e53e3e;">{{ error }}</p>
+    {% endif %}
+    <form method="POST" action="/register">
+        <div style="margin-bottom: 1rem;">
+            <label>Name:</label><br>
+            <input type="text" name="name" required style="width: 100%; padding: 0.5rem;">
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <label>Email:</label><br>
+            <input type="email" name="email" required style="width: 100%; padding: 0.5rem;">
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <label>Password:</label><br>
+            <input type="password" name="password" required style="width: 100%; padding: 0.5rem;">
+        </div>
+        <button type="submit" style="padding: 0.5rem 1.5rem;">Register</button>
+    </form>
+    <p style="margin-top: 1rem;"><a href="/login">Login</a></p>
+</div>
+{% endblock %}

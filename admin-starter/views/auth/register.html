@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — {{ app_name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="flex min-h-full flex-col bg-slate-50 font-sans antialiased">
+
+<div class="relative flex flex-1 flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -left-24 top-0 h-72 w-72 rounded-full bg-primary-100/60 blur-3xl"></div>
+        <div class="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-violet-100/50 blur-3xl"></div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-md">
+        <div class="text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary-600 text-lg font-bold text-white shadow-lg shadow-primary-600/30">
+                {{ app_name|first|upper }}
+            </div>
+            <h1 class="mt-6 text-2xl font-bold tracking-tight text-slate-900">{{ app_name }}</h1>
+            <p class="mt-2 text-sm text-slate-500">Create your account to get started</p>
+        </div>
+
+        {% if error %}
+        <div class="alert-error mt-8" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <div class="card mt-8">
+            <div class="card-body">
+                <form method="POST" action="/register" class="space-y-5">
+                    <input type="hidden" name="_token" value="{{ csrf_token }}" />
+                    <div>
+                        <label for="name" class="label">Full name</label>
+                        <input type="text" name="name" id="name" required autocomplete="name" class="auth-input">
+                    </div>
+                    <div>
+                        <label for="email" class="label">Email address</label>
+                        <input type="email" name="email" id="email" required autocomplete="email" class="auth-input">
+                    </div>
+                    <div>
+                        <label for="password" class="label">Password</label>
+                        <input type="password" name="password" id="password" required autocomplete="new-password" class="auth-input">
+                    </div>
+                    <button type="submit" class="btn-primary w-full py-2.5">Create account</button>
+                </form>
+            </div>
+        </div>
+
+        <p class="mt-6 text-center text-sm text-slate-500">
+            Already have an account?
+            <a href="/login" class="font-semibold text-primary-600 hover:text-primary-700">Sign in</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

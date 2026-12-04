@@ -1,0 +1,50 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Roles{% endblock %}
+{% block header %}Roles{% endblock %}
+{% block subheader %}<p class="page-description">System roles and their permissions</p>{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if roles and roles|length > 0 %}
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Slug</th>
+                    <th>Description</th>
+                    <th>Permissions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for role in roles %}
+                <tr>
+                    <td class="font-normal text-slate-500">#{{ role.id }}</td>
+                    <td class="font-medium text-slate-900">{{ role.name }}</td>
+                    <td>
+                        <code class="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs text-slate-700">{{ role.slug }}</code>
+                    </td>
+                    <td>{{ role.description }}</td>
+                    <td>
+                        <div class="flex max-w-md flex-wrap gap-1.5">
+                            {% for perm in role.permissions %}
+                            <span class="badge-success">{{ perm }}</span>
+                            {% endfor %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <svg class="mb-3 h-10 w-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <p class="text-sm font-medium text-slate-900">No roles found</p>
+        <p class="mt-1 text-sm text-slate-500">Run the database seeder to create default roles.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

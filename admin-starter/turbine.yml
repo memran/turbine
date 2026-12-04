@@ -1,0 +1,24 @@
+app:
+  name: Admin Starter
+  env: development
+  port: 8080
+  debug: true
+
+database:
+  driver: sqlite
+  dsn: admin.db
+  pool_size: 0
+  migrations_dir: database/migrations
+
+lua:
+  path: scripts
+  pool_size: 0
+
+queue:
+  driver: memory
+  concurrency: 5
+  retry: 3
+
+session:
+  driver: cookie
+  jwt_secret: 8ccc9781b1bea88d0493b7b1f3dba2947db77219771479e46a523ec322990f2d
