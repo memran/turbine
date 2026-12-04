@@ -90,8 +90,8 @@ if command -v install >/dev/null 2>&1; then
     install -m 0755 "$tmp/turbine" "$INSTALL_DIR/turbine"
 else
     cp "$tmp/turbine" "$INSTALL_DIR/turbine"
-    chmod 0755 "$INSTALL_DIR/turbine"
 fi
+chmod 0755 "$INSTALL_DIR/turbine"
 
 say "Installed turbine to $INSTALL_DIR/turbine"
 case ":$PATH:" in
@@ -99,4 +99,5 @@ case ":$PATH:" in
     *) say "Add it to your PATH: export PATH=\"$INSTALL_DIR:\$PATH\"" ;;
 esac
 
-"$INSTALL_DIR/turbine" version 2>/dev/null || true
+say "Turbine $VERSION installed. Run 'turbine version' to verify."
+exit 0
