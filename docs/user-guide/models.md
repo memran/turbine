@@ -21,25 +21,25 @@ These methods execute immediately and return the result:
 
 ```lua
 -- Get records; capped by lua.max_results (default 1000, 0 disables)
-local users = db.User:all()
+local users = db.User.all()
 
 -- Lower the cap for large tables
-local recent = db.User:all(100)
+local recent = db.User.all(100)
 
 -- Find by ID (returns record or nil)
-local user = db.User:find(1)
+local user = db.User.find(1)
 
 -- Count all records
-local total = db.User:count()
+local total = db.User.count()
 
 -- Create a new record
-local user = db.User:create({ name = "Alice", email = "alice@example.com" })
+local user = db.User.create({ name = "Alice", email = "alice@example.com" })
 
 -- Update by primary key
-db.User:update(1, { name = "Alice Updated" })
+db.User.update(1, { name = "Alice Updated" })
 
 -- Delete by primary key
-db.User:delete(1)
+db.User.delete(1)
 ```
 
 ## Query Builder (chainable, terminal methods)
@@ -48,7 +48,7 @@ Chain non-terminal methods, then call a terminal method to execute:
 
 ```lua
 -- Start a query
-local q = db.User:query()
+local q = db.User.query()
 
 -- Chain filters
 q = q:where("active", true)
@@ -92,7 +92,7 @@ local users = q:get()
 ### Full example
 
 ```lua
-local result = db.User:query()
+local result = db.User.query()
     :select("id", "name", "email", "created_at")
     :where("active", true)
     :orderBy("id", "DESC")
@@ -123,8 +123,8 @@ Raw SQL is an intentional escape hatch, so parameterize every value and never in
 
 ```lua
 db:transaction(function(tx)
-    tx.User:create({ name = "Alice" })
-    tx.Profile:create({ user_id = 1, bio = "Hello" })
+    tx.User.create({ name = "Alice" })
+    tx.Profile.create({ user_id = 1, bio = "Hello" })
 end)
 ```
 
@@ -150,7 +150,7 @@ function paginate(source, page, perPage)
 end
 
 -- Usage:
-local qp = db.User:query():orderBy("id", "DESC")
+local qp = db.User.query():orderBy("id", "DESC")
 local result = paginate(qp, 1, 15)
 -- result.data, result.page, result.lastPage, result.total
 ```

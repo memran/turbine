@@ -77,10 +77,10 @@ Visit `http://localhost:8080/` to see the JSON response.
 ## Generate Code
 
 ```sh
-turbine make:controller UserController
-turbine make:model Post
-turbine make:migration create_posts_table
-turbine make:middleware Auth
+turbine make controller UserController
+turbine make model Post
+turbine make migration create_posts_table
+turbine make middleware Auth
 ```
 
 ## Key Concepts

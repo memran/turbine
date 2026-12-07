@@ -1,6 +1,10 @@
 # Local dependency checkout (consumed as a normal module version)
 /_deps/
 
+# Generated docs site (built by scripts/build-docs-site.py in CI)
+/site/docs/
+/site/sitemap.xml
+
 # Build output
 /turbine.exe
 /dist/
@@ -34,3 +38,4 @@ login*.html
 Thumbs.db
 .idea/
 .vscode/
+scripts/__pycache__/

@@ -7,7 +7,7 @@ The `View` global renders HTML templates from the `views/` directory.
 ```lua
 -- In a controller
 return Response:html(
-    View.render("home.html", {
+    View:render("home.html", {
         title = "Home Page",
         name = "Alice",
     })
@@ -27,7 +27,7 @@ Templates use `{{ key }}` placeholders:
 ## Passing Data
 
 ```lua
-View.render("user/profile.html", {
+View:render("user/profile.html", {
     username = "alice",
     email = "alice@example.com",
     member_since = "2024",
@@ -44,17 +44,30 @@ View.render("user/profile.html", {
 
 ## Layouts
 
+Pongo2 uses `extends` and named blocks:
+
 ```html
 <!-- views/layouts/app.html -->
 <!DOCTYPE html>
 <html>
 <head>
-    <title>{{ title }}</title>
+    <title>{% block title %}My app{% endblock %}</title>
 </head>
 <body>
-    {{ content }}
+    {% block content %}{% endblock %}
 </body>
 </html>
+```
+
+```html
+<!-- views/dashboard.html -->
+{% extends "layouts/app.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Welcome, {{ name }}</h1>
+{% endblock %}
 ```
 
 ## Using with Controllers
@@ -63,7 +76,7 @@ View.render("user/profile.html", {
 function HomeController.index()
     local user = getCurrentUser()
     return Response:html(
-        View.render("dashboard.html", {
+        View:render("dashboard.html", {
             name = user.name,
             notifications = 5,
         })
@@ -76,5 +89,5 @@ end
 Templates are loaded from the `views/` directory relative to the project root. Subdirectories are supported:
 
 ```lua
-View.render("admin/dashboard.html", data)
+View:render("admin/dashboard.html", data)
 ```

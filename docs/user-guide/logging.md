@@ -39,7 +39,7 @@ end
 ```lua
 function UserController.show()
     local success, user = pcall(function()
-        return db.User:find(Request:input("id"))
+        return db.User.find(Request:input("id"))
     end)
     if not success then
         Log.error("Failed to lookup user", { error = tostring(user) })

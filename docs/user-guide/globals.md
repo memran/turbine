@@ -115,7 +115,20 @@ Keys are PascalCase because `Config` is the JSON form of the Go config struct. C
 Simple template rendering.
 
 ```lua
-View.render("home.html", { title = "Welcome", name = "Alice" })
+View:render("home.html", { title = "Welcome", name = "Alice" })
 ```
 
-Replaces `{{ key }}` placeholders in the template file with data values.
+Replaces `{{ key }}` placeholders (and Pongo2 tags) in the template file with data values.
+
+## More globals
+
+| Global | Purpose | Reference |
+|---|---|---|
+| `Cache` | Get, set, remember, pull, and add cached values. | [Cache](../modules/cache.md) |
+| `Queue` | Push jobs to a registered job handler. | [Queue](../modules/queue.md) |
+| `Event` | Fire events and register listeners. | [Events](../modules/events.md) |
+| `Session` | Read and write session metadata. | [Auth](../modules/auth.md) |
+| `Auth` | Login, registration, roles, and password hashing. | [Auth](../modules/auth.md) |
+| `Mail` | Send HTML email over SMTP. | [Email](../modules/email.md) |
+| `Ai` | Prompt or chat through an AI provider. | [AI](../modules/ai.md) |
+| `Console` / `Command` | CLI output, prompts, and custom commands. | [CLI](../modules/cli.md) |

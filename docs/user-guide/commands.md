@@ -1,69 +1,100 @@
 # Commands (CLI)
 
-Custom CLI commands are Lua scripts in `commands/` that can be invoked from the terminal.
+Custom commands are Lua scripts in `commands/`. Turbine discovers them at startup and exposes them through `turbine command run`.
 
-## Creating a Command
+## Create a command
+
+Create `commands/GreetCommand.lua`:
+
+```lua
+return Command.define({
+    name = "greet",
+    description = "Greet a user by name",
+    handle = function(ctx)
+        local name = ctx.name or Console.ask("Your name")
+        Console.success("Hello, " .. name .. "!")
+        return { greeted = name }
+    end,
+})
+```
+
+`Command.define` registers the command and returns the definition table. The `ctx` argument is a table of `key=value` arguments passed on the command line.
+
+## Run a command
 
 ```sh
-turbine make:command Greet
+turbine command list
+turbine command info greet
+turbine command run greet name=Alice
 ```
+
+`command run` parses each remaining argument as `key=value`. An argument without `=` becomes `key=true`.
+
+The command's return value is displayed by the runner:
+
+- a string is shown as a success message;
+- a table is printed as key/value output;
+- `nil` just prints `Done`.
+
+## Console helpers
+
+The `Console` global is available inside commands:
 
 ```lua
--- commands/Greet.lua
+local name = Console.ask("Your name")
+local password = Console.secret("Password")
+local ok = Console.confirm("Continue?", true)
+local choice = Console.select("Environment", { "development", "staging", "production" }, "development")
 
-local Greet = {}
-
-function Greet.name()
-    return "greet"
-end
-
-function Greet.description()
-    return "Greet a user by name"
-end
-
-function Greet.handle(args)
-    Log.info("Running greet command")
-    print("Hello, " .. (args.name or "World") .. "!")
-end
-
-return Greet
+Console.info("Starting...")
+Console.success("Done")
+Console.warning("Careful")
+Console.error("Failed")
+Console.line("Plain output")
+Console.table({ "Name", "Email" }, {
+    { "Alice", "alice@example.com" },
+    { "Bob", "bob@example.com" },
+})
 ```
 
-## Command Structure
+## Command structure
 
-| Method | Returns | Purpose |
+| Field | Required | Description |
 |---|---|---|
-| `name()` | string | Command name |
-| `description()` | string | Help text |
-| `handle(args)` | — | Command logic (args is a table) |
+| `name` | yes | Command name used by `command run`. |
+| `description` | no | Shown by `command list` / `command info`. |
+| `handle(ctx)` | yes | Command implementation. |
 
-## Examples
+## Database and HTTP access
 
-### Database Seed Command
-
-```lua
--- commands/SeedDatabase.lua
--- Name: seed:database
--- Description: Seed the database with test data
-
-function SeedDatabase.handle(args)
-    Log.info("Seeding database...")
-    db.User:create({ name = "Admin", email = "admin@example.com" })
-    db.User:create({ name = "User", email = "user@example.com" })
-    Log.info("Seeded 2 users")
-end
-```
-
-### Cache Clear Command
+Commands run in a Lua engine with the same modules as the app, including `db`, `Config`, `Http`, `Log`, `Cache`, `Mail`, and `Ai` when configured. Expose `db` with a preload script or require it directly:
 
 ```lua
--- commands/ClearCache.lua
--- Name: cache:clear
--- Description: Clear application cache
+local db = require("db")
 
-function ClearCache.handle(args)
-    Log.info("Clearing cache...")
-    cache.clear()
-    Log.info("Cache cleared")
-end
+return Command.define({
+    name = "users:count",
+    description = "Print the number of users",
+    handle = function()
+        local count = db.User.count()
+        Console.success("Users: " .. tostring(count))
+        return { count = count }
+    end,
+})
 ```
+
+## Scheduling from cron or CI
+
+Commands are ordinary process invocations, so they compose with cron, systemd timers, or CI:
+
+```sh
+cd /srv/myapp && /usr/local/bin/turbine command run reports:daily
+```
+
+For application-level scheduling use the [scheduler](../modules/scheduler.md) instead.
+
+## Related pages
+
+- [CLI module](../modules/cli.md)
+- [Console and Command APIs](../modules/cli.md#console-and-command)
+- [Scheduler](../modules/scheduler.md)

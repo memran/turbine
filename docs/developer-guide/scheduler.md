@@ -27,7 +27,7 @@ s.AddJob(scheduler.Job{
 
 s.AddJob(scheduler.Job{
     Name:     "daily-report",
-    Schedule: "0 8 * * *",  // every day at 8am
+    Schedule: "0 0 8 * * *",  // every day at 08:00:00 (six fields)
     Task:     generateDailyReport,
 })
 
@@ -44,11 +44,15 @@ jobs := s.Jobs()
 
 Supports standard cron expressions and `@every` shorthand:
 
+The in-process scheduler uses `cron.WithSeconds()`, so use six fields:
+
 - `@every 5m` — Every 5 minutes
 - `@hourly` — Every hour
 - `@daily` / `@midnight` — Once per day
-- `0 8 * * *` — Every day at 8:00 AM
-- `*/15 * * * *` — Every 15 minutes
+- `0 0 8 * * *` — Every day at 8:00 AM
+- `0 */15 * * * *` — Every 15 minutes
+
+The database-backed `scheduled_tasks` worker uses `cron.ParseStandard` with five fields instead.
 
 ## Features
 

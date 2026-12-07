@@ -66,10 +66,10 @@ if eng.Exists("home.html") { ... }
 Templates are accessible from Lua via the `View` global:
 
 ```lua
-View.render("home.html", { title = "Welcome" })
+View:render("home.html", { title = "Welcome" })
 ```
 
-A simple template engine renders `{{ key }}` placeholders directly.
+Pongo2 is the default engine. It supports `{{ variable }}`, filters, `{% if %}`, `{% for %}`, `{% extends %}`, and `{% block %}`. Set `view.engine: go` to use Go `html/template` instead.
 
 ## FS Support
 

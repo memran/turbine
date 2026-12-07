@@ -53,7 +53,7 @@ type Listener func(event Event) error
 app := turbine.New(cfg)
 app.WithEvents(dispatcher)
 
-// In Lua (via event module):
-// event.dispatch("order.created", { order_id = 42 })
-// event.listen("order.created", callback_fn)
+// In Lua (via the Event global):
+// Event.fire("order.created", { order_id = 42 })
+// Event.listen("order.created", callback_fn)
 ```

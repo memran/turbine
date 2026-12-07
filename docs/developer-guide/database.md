@@ -88,7 +88,7 @@ The `Where` method auto-detects operators in the column string:
 
 ## Query Builder → Lua Proxy
 
-The Go QB is exposed to Lua via `db.Table:query()` (see `lua/db_module.go`). A Lua query proxy accumulates chain calls then dispatches to Go:
+The Go QB is exposed to Lua via `db.Table.query()` (see `lua/db_module.go`). A Lua query proxy accumulates chain calls then dispatches to Go:
 
 ```go
 // In buildQueryProxy — tracks chain state

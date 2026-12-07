@@ -6,7 +6,7 @@ Turbine is a backend framework that keeps the performance-critical engine in Go 
 
 [![CI](https://github.com/memran/turbine/actions/workflows/ci.yml/badge.svg)](https://github.com/memran/turbine/actions/workflows/ci.yml)
 [![Release](https://github.com/memran/turbine/actions/workflows/release.yml/badge.svg)](https://github.com/memran/turbine/actions/workflows/release.yml)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-42d6c5)](https://memran.github.io/turbine/)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-42d6c5)](https://memran.github.io/turbine/docs/)
 
 ## Install
 
@@ -45,13 +45,15 @@ turbine serve
 
 Open <http://localhost:8080>.
 
+Full documentation: <https://memran.github.io/turbine/docs/> — installation, quick start, architecture, module/API reference, tutorials, and a complete CRUD example.
+
 ## What is in the box
 
 - **Go engine** — chi router, middleware, timeouts, body limits, CORS, security headers, metrics, graceful shutdown.
 - **Lua runtime** — pooled states, script cache, hot reload, execution timeout, route swapping.
 - **Database** — SQLite, PostgreSQL, MySQL; query builder, transactions, streaming rows, Lua migrations.
 - **Application services** — queue, scheduler, cache, JWT/session auth, events, templates, mail, AI gateway.
-- **CLI** — `init`, `serve`, `migrate`, `seed`, `make:*`, `route:list`, `queue:*`, `key:generate`.
+- **CLI** — `init`, `serve`, `migrate`, `seed`, `make <command>`, `route list`, `queue <command>`, `key gen`.
 
 ## Use as a Go library
 

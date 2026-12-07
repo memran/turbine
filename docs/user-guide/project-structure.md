@@ -59,9 +59,11 @@ When you write `Route.get("/users", "UserController.index")`, the framework:
 2. Looks for a global function named `index`
 3. Calls it with per-request globals (Request, Response) already set
 
-Search order for scripts:
+Search order for route targets:
 1. `scripts/<file>`
 2. `scripts/routes/<file>`
 3. `controllers/<file>`
-4. `middleware/<file>`
-5. `models/<file>`
+
+Middleware resolves from `scripts/<Name>.lua`, `scripts/middleware/<Name>.lua`, then `middleware/<Name>.lua`.
+
+Models resolve by table convention (`User` → `users`); the optional `models/` directory is metadata for larger applications. Listener modules are discovered from `events/` in the current release.

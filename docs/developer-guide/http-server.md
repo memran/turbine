@@ -7,7 +7,7 @@ Turbine uses `go-chi/chi/v5` as its HTTP router. The `http.Server` wraps chi wit
 ```go
 server := http.NewServer(":8080", logger)
 server.Use(http.Recovery(logger))
-server.Use(http.Logger(logger))
+server.Use(http.Logger(logger, true))
 server.Use(http.CORS(corsCfg))
 
 // Go handler
@@ -16,7 +16,7 @@ server.Get("/health", func(w http.ResponseWriter, r *http.Request) {
 })
 
 // Lua route
-server.LuaRoute("GET", "/users", "controllers/UserController.index")
+server.LuaRoute("GET", "/users", "controllers/UserController.lua::show")
 
 // Static files
 server.Static("/assets", "./public")
@@ -40,8 +40,8 @@ The `target` format is `ControllerFile.functionName`. The registrar resolves the
 1. `scripts/<file>` (legacy)
 2. `scripts/routes/<file>`
 3. `controllers/<file>`
-4. `middleware/<file>`
-5. `models/<file>`
+
+Middleware has its own resolution path: `scripts/<Name>.lua`, `scripts/middleware/<Name>.lua`, then `middleware/<Name>.lua`.
 
 ### Request Flow for Lua Routes
 
@@ -59,7 +59,7 @@ static mounts / 404
 LuaRoute handler:
   1. Read request body
   2. Extract headers, query, chi URL params
-  3. Build lua.RouteContext
+  3. Build lua.RequestData
   4. splitTarget(target) → scriptPath + funcName
   5. LuaEngine.ExecuteRouteTarget(scriptPath, funcName, ctx)
      ├─ acquire() clean state from pool

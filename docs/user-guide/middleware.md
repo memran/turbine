@@ -5,7 +5,7 @@ Lua middleware intercepts requests before they reach the controller. Middleware 
 ## Creating Middleware
 
 ```sh
-turbine make:middleware Auth
+turbine make middleware Auth
 ```
 
 ```lua

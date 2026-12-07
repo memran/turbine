@@ -34,40 +34,42 @@ Options:
 - `--env, -e` — Environment (development, production)
 - `--config, -c` — Path to config file (default: turbine.yml)
 
-### `turbine key:gen`
+### `turbine key gen`
 Generates a 32-byte (64 hex char) cryptographically random key. Copy the output into `turbine.yml` as `session.jwt_secret`.
 
 ### `turbine version`
 Shows framework version.
 
-### `turbine route:list`
+### `turbine route list`
 Lists all registered routes.
 
 ### `turbine migrate`
 Runs pending migrations. Supports `--step, -s` to limit batch size.
 
-### `turbine migrate:rollback`
+### `turbine migrate rollback`
 Rolls back the last migration batch.
 
-### `turbine migrate:status`
+### `turbine migrate status`
 Shows migration status.
 
-### `turbine migrate:fresh`
+### `turbine migrate fresh`
 Drops all tables and re-runs all migrations.
 
 ## Generator Commands
 
 | Command | Creates |
 |---|---|
-| `make:controller <Name>` | `controllers/<name>.lua` |
-| `make:model <Name>` | `models/<name>.lua` |
-| `make:migration <Name>` | `database/migrations/<timestamp>_<name>.lua` |
-| `make:middleware <Name>` | `middleware/<name>.lua` |
-| `make:event <Name>` | `events/<name>.lua` |
-| `make:listener <Name>` | `listeners/<name>.lua` |
-| `make:command <Name>` | `commands/<name>.lua` |
-| `make:job <Name>` | `jobs/<name>.lua` |
-| `make:route <Name>` | `scripts/<name>.lua` |
+| `make controller <Name>` | `controllers/<snake_name>.lua` |
+| `make model <Name>` | `models/<snake_name>.lua` |
+| `make migration <Name>` | `database/migrations/<timestamp>_<name>.lua` |
+| `make middleware <Name>` | `middleware/<snake_name>.lua` |
+| `make event <Name>` | `events/<snake_name>.lua` |
+| `make listener <Name>` | `listeners/<snake_name>.lua` |
+| `make command <Name>` | `commands/<snake_name>.lua` |
+| `make job <Name>` | `jobs/<snake_name>.lua` |
+| `make route <Name>` | `scripts/<name>.lua` |
+
+Generated controller, model, middleware, event, job, and command filenames are snake_case. Route targets must use the actual filename stem, for example `"user_controller.index"` for `controllers/user_controller.lua`.
 
 ## Registration
 

@@ -4,11 +4,11 @@ Go-native backend framework: Go engine (HTTP, DB, queue, scheduler, Lua runtime)
 
 ## Layout
 
-- `cmd/turbine/main.go` — CLI entry (`serve`, `migrate*`, `seed`, `make:*`, `route:list`, `queue:*`, `init`); more commands registered in `turbine/cli/`.
+- `cmd/turbine/main.go` — CLI entry (`serve`, `migrate`, `seed`, `make <command>`, `route list`, `queue <command>`, `init`); more commands registered in `turbine/cli/`.
 - `turbine/` — framework packages. `app.go` wires everything (`Init`/`Start`); `http/` = chi router + middleware; `lua/` = engine, state pool, globals, hot-reload watcher; `migration/` = Lua-DSL schema migrations; plus `database/ queue/ scheduler/ auth/ cache/ template/ ai/ events/ logging/ metrics/ cli/ pkgbridge/`.
 - `myapp/`, `admin-starter/` — example Lua apps, **not** part of the Go build; each has its own `turbine.yml`, scripts, views, sqlite db. `admin-starter/AGENTS.md` has app-specific conventions (RBAC, CSRF, Tailwind `npm run build`).
 - `_deps/go-consolekit/` — optional local development checkout of the CLI framework. The module is consumed normally as `github.com/memran/go-consolekit` (currently v0.3.0); `_deps/` is ignored by git and not required to build.
-- `docs/` — start at `docs/index.md`; `developer-guide/` (Go) vs `user-guide/` (Lua). `docs/superpowers/` = dated plans/specs, not current truth.
+- `docs/` — start at `docs/index.md`; `developer-guide/` (Go) vs `user-guide/` (Lua); `modules/` and `tutorials/` feed the generated `/docs/` site via `scripts/build-docs-site.py`. `docs/superpowers/` = dated plans/specs, not current truth.
 - Root `turbine.exe`, `turbine.db`, `cookies.txt` and `myapp/*.log`, `*.db*` are build/runtime artifacts, not source.
 
 ## Commands
@@ -51,6 +51,6 @@ cd admin-starter          # or myapp
 ## Migrations & seeders
 
 - Schema migrations are **Lua DSL, not SQL**: `database/migrations/<timestamp>_<name>.lua` returning `{ name, up = fn(schema), down = fn(schema) }` (dir set by `database.migrations_dir`). The scanner picks only `*.lua` and silently skips names without `_`.
-- `make:migration` writes there; `.sql` files are never executed.
-- `migrate`, `serve`, and `make:migration` all default to `database/migrations` when `migrations_dir` is unset; `turbine init` scaffolds `database/migrations/*.lua` and sets `migrations_dir`.
-- Seeders: `database/seeders/*.lua`; `turbine seed <Name>` / `seed:all` (path hardcoded to CWD).
+- `make migration` writes there; `.sql` files are never executed.
+- `migrate`, `serve`, and `make migration` all default to `database/migrations` when `migrations_dir` is unset; `turbine init` scaffolds `database/migrations/*.lua` and sets `migrations_dir`.
+- Seeders: `database/seeders/*.lua`; `turbine seed <Name>` / `seed all` (path hardcoded to CWD).

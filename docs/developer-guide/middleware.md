@@ -15,7 +15,7 @@ server.Use(http.Recovery(logger))
 Logs method, path, status, duration, remote address.
 
 ```go
-server.Use(http.Logger(logger))
+server.Use(http.Logger(logger, true))
 ```
 
 ### CORS
@@ -23,7 +23,7 @@ Configures cross-origin headers.
 
 ```go
 corsCfg := &http.CORSCfg{
-    Origins:     []string{"*"},
+    Origins:     []string{"https://app.example.com"},
     Methods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
     Headers:     []string{"Content-Type", "Authorization"},
     Credentials: true,

@@ -63,10 +63,20 @@ type SessionRepository interface {
 
 ## Lua Integration
 
-The auth module (planned) exposes these operations to Lua:
+The Lua globals are `Auth` and `Session`:
 
 ```lua
-local token = auth.attempt("alice@example.com", "password")
-local claims = auth.validate(token)
-auth.revoke(token)
+local ok = Auth.login("alice@example.com", "password")
+local user = Auth.user()          -- { id, email, roles }
+
+if not Auth.check() then
+    return Response:status(401):json({ error = "Unauthorized" })
+end
+
+Session:set("theme", "dark")
+local theme = Session:get("theme", "light")
+
+Auth.logout()
 ```
+
+`Auth.attempt(email, password)` is the active-account variant and expects an `active` column. `Auth.register(name, email, password)` hashes with bcrypt and assigns the `user` role when the roles tables exist. See the [Authentication module](../modules/auth.md) for the full API.

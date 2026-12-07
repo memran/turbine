@@ -23,7 +23,6 @@ LuaEngine
 ```go
 eng := lua.New("scripts", "scripts/preload", 4,
     lua.WithLogger(logger),
-    lua.WithHotReload(true),
     lua.WithGlobalDeps(lua.GlobalDeps{
         Logger:         logger,
         RouteRegistrar: registrar,
@@ -63,19 +62,26 @@ Cache invalidation happens when:
 
 ## Hot Reload
 
+`App.Start` enables hot reload when `app.env` is `development`. It creates an fsnotify watcher, not a Lua engine constructor option. To wire it manually:
+
 ```go
-eng := lua.New("scripts", "", 4, lua.WithHotReload(true))
+watcher := lua.NewWatcher(logger)
+go watcher.Watch("scripts", ".lua", func(path string) {
+    lua.ClearProtoCache(path)
+    eng.RecyclePool()
+})
+defer watcher.Close()
 ```
 
-When enabled, an fsnotify watcher monitors the script directory for `.lua` file changes. On change:
+When enabled, the watcher monitors the script directory for `.lua` file changes. On change:
 1. Cache entry for the file is deleted
 2. `RecyclePool()` is called — all pool states are closed and recreated
 
 ## Registering Modules
 
 ```go
-eng.RegisterModule("cache", lua.NewCacheModule(myCache))
 eng.RegisterModule("db", lua.NewDBModule(myDB))
+eng.RegisterModule("qrcode", NewQRCodeModule())
 ```
 
 Modules follow the `lua.LGFunction` pattern: they receive an `*lua.LState`, configure a Lua table, push it, and return 1.
@@ -89,11 +95,19 @@ val, err := eng.Execute(`return 1 + 2`)
 // Execute a Lua file
 val, err := eng.ExecuteFile("scripts/hello.lua")
 
-// Execute a route handler
-resp, err := eng.ExecuteRoute("scripts/users.lua", &lua.RouteContext{...})
+// Execute a route handler (calls handle)
+resp, err := eng.ExecuteRoute("scripts/users.lua", &lua.RequestData{
+    Request:   r,
+    Body:      string(body),
+    ChiParams: map[string]string{"id": "42"},
+})
 
 // Execute a specific function
-resp, err := eng.ExecuteRouteTarget("scripts/users.lua", "index", ctx)
+resp, err := eng.ExecuteRouteTarget("scripts/users.lua", "index", &lua.RequestData{
+    Request:   r,
+    Body:      string(body),
+    ChiParams: map[string]string{"id": "42"},
+})
 
 // Call a global Lua function
 result, err := eng.Call("myFunc", "arg1", 42)
